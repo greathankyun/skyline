@@ -40,6 +40,8 @@ self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET')return;
   // 頁面本身走網路優先：有網路就拿最新版，離線才用快取，避免更新後還看到舊版
+  // 只有 App 主頁走這段；其他頁面（例如 iframe 裡的 3D 示意圖 scene3d/）直接走網路，不能被換成主頁
+  if(e.request.mode==='navigate'&&u.pathname!=='${BASE}'&&u.pathname!=='${BASE}index.html')return;
   if(e.request.mode==='navigate'){
     e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(CACHE).then(x=>x.put('${BASE}',c))}return r}).catch(()=>caches.match('${BASE}')));
     return;
