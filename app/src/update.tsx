@@ -1,11 +1,11 @@
 // 新版本提示：比對網站上的 version.json 與目前執行的版本。
 // 網頁版：按一下重新整理；Android App：連到最新 APK 下載；iOS 由 App Store 更新，不顯示。
 import React, { useEffect, useState } from 'react';
-import { View, Text, Pressable, Platform, Linking } from 'react-native';
+import { View, Text, Pressable, Platform, Linking, AppState } from 'react-native';
 import { T, Icon } from './theme';
 import { useApp } from './data';
 
-export const APP_VERSION = '0.9.0';
+export const APP_VERSION = '0.9.1';
 const VERSION_URL = 'https://greathankyun.github.io/skyline/version.json';
 const APK_URL = 'https://github.com/greathankyun/skyline/releases/download/android-latest/Skyline.apk';
 const newer = (a: string, b: string) => {
@@ -17,9 +17,23 @@ const newer = (a: string, b: string) => {
 export function UpdateBanner() {
   const [latest, setLatest] = useState<string | null>(null);
   useEffect(() => {
-    fetch(`${VERSION_URL}?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json()).then((j) => {
-      if (j?.version && newer(j.version, APP_VERSION)) setLatest(j.version);
+    // 開著不關的分頁也要知道有新版：啟動時、每 10 分鐘、切回 App 時都檢查一次。
+    // 網頁版偵測到新版就直接重新載入（使用者切回來時才做，避免打斷操作）；App 顯示下載提示。
+    const web = Platform.OS === 'web';
+    const check = (reload: boolean) => fetch(`${VERSION_URL}?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json()).then((j) => {
+      if (!j?.version || !newer(j.version, APP_VERSION)) return;
+      // 每個新版本只自動重新載入一次，避免 CDN 還沒更新完時無限重載
+      const ss = (globalThis as any).sessionStorage;
+      if (web && reload && ss?.getItem('skyline-reloaded') !== j.version) { ss?.setItem('skyline-reloaded', j.version); (globalThis as any).location?.reload(); }
+      else setLatest(j.version);
     }).catch(() => {});
+    check(true);
+    const t = setInterval(() => check(false), 10 * 60e3);
+    const doc = (globalThis as any).document;
+    const onVis = () => { if (doc?.visibilityState === 'visible') check(true); };
+    doc?.addEventListener?.('visibilitychange', onVis);
+    const sub = web ? null : AppState.addEventListener('change', (st) => { if (st === 'active') check(false); });
+    return () => { clearInterval(t); doc?.removeEventListener?.('visibilitychange', onVis); sub?.remove(); };
   }, []);
   if (!latest || Platform.OS === 'ios') return null;
   const web = Platform.OS === 'web';
