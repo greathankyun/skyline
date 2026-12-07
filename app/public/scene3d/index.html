@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>3D 景色示意 · 天際 Skyline</title>
+<style>
+  html,body{margin:0;height:100%;background:#090D18;color:#E8ECF4;font:14px -apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  .bar{position:fixed;left:0;right:0;display:flex;gap:8px;align-items:center;padding:10px 12px;pointer-events:none}
+  .bar>*{pointer-events:auto}
+  #top{top:0;background:linear-gradient(rgba(9,13,24,.75),rgba(9,13,24,0));align-items:flex-start}
+  #bottom{bottom:0;flex-direction:column;align-items:stretch;background:linear-gradient(rgba(9,13,24,0),rgba(9,13,24,.8));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  #title{font-weight:800;font-size:16px}
+  .muted{color:#A9B4C8;font-size:12px}
+  .grow{flex:1;min-width:0}
+  #clock{font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
+  .seg{display:flex;gap:4px;background:rgba(20,28,46,.8);border-radius:999px;padding:3px;border:1px solid rgba(255,255,255,.08)}
+  .seg button{border:0;background:none;color:#A9B4C8;font:inherit;font-size:13px;padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .seg button.on{background:#FF9F43;color:#1a0f02;font-weight:700}
+  #views button.on{background:#6CA8FF;color:#06101f}
+  .row{display:flex;gap:6px;align-items:center}
+  #ctl{overflow-x:auto;scrollbar-width:none}#ctl::-webkit-scrollbar{display:none}
+  .embed #credit{display:none}
+  .embed #bottom{padding-top:4px}
+  input[type=range]{width:100%;accent-color:#FF9F43;height:28px}
+  #heading{display:inline-block;font-weight:700;font-size:13px;background:rgba(20,28,46,.8);padding:4px 10px;border-radius:999px}
+  .cover{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#090D18;text-align:center;padding:20px}
+  .spin{width:34px;height:34px;border:3px solid rgba(255,255,255,.15);border-top-color:#FF9F43;border-radius:50%;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  #credit{font-size:10.5px;color:#8a94a8;line-height:1.35}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="top" class="bar">
+  <div class="grow">
+    <div id="title">3D 景色示意</div>
+    <div class="muted"><span id="date"></span> · <span id="sunInfo"></span></div>
+  </div>
+  <div style="text-align:right">
+    <div id="clock">--:--</div>
+    <div id="heading"></div>
+    <div id="views" class="seg" style="margin-top:6px"><button data-v="eye" class="on">身歷其境</button><button data-v="air">俯瞰</button></div>
+  </div>
+</div>
+<div id="bottom" class="bar">
+  <div class="row" id="ctl">
+    <div id="modes" class="seg"></div>
+  </div>
+  <input id="time" type="range" min="0" max="120" value="60" aria-label="時間">
+  <div class="row"><span id="note" class="muted grow"></span></div>
+  <div id="credit">3D 示意圖，非實景：地形為真實高程（AWS Terrain Tiles，SRTM），太陽月亮位置依天文計算，雲、星星與燈光為依預報或地形產生的示意。</div>
+</div>
+<div id="loading" class="cover" style="display:flex"><div class="spin"></div><div id="loadingText">準備中…</div></div>
+<div id="error" class="cover"><div style="font-size:28px">⛰️</div><div id="errorText"></div><button onclick="location.reload()" style="margin-top:8px;padding:8px 16px;border-radius:999px;border:0;background:#FF9F43;font:inherit;font-weight:700">重新載入</button></div>
+<script type="module" src="./scene3d.js"></script>
+</body>
+</html>

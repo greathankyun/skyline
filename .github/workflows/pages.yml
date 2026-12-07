@@ -36,6 +36,7 @@ jobs:
           EXPO_NO_TELEMETRY: "1"
         run: |
           npm ci
+          npm run scene3d
           npx expo export --platform web
           node scripts/pwa.mjs
       - name: Test forecast model (offline)

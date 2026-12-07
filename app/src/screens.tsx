@@ -12,6 +12,7 @@ import { PHOTOS } from './photos';
 import { LightCard, ShareRow, WeekBest, HeatMatrix, DeltaTag, untilText } from './extras';
 import { offset } from './lib/model';
 import { APP_VERSION } from './update';
+import { Scene3DCard } from './scene3d';
 import { NightCard, ViewRank, MeteorCard, LiveCamCard, seaGrade, HitRateCard, RiskCard, DriveCard, NowcastCard, PushCard } from './unique';
 import { SmartMap } from './map';
 import { EventCard, ProbTiles, Conditions, SpotRow, TrendChart, PathProfile, Reasons, PeakNote, evIcon } from './parts';
@@ -443,6 +444,7 @@ export function Detail({ id, event, date, nav, wide }: { id: string; event?: 'su
   const drive = x.id === MY_ID ? null : <DriveCard x={x} f={f} />;
   const nowcast = f.date === today ? <NowcastCard x={x} f={f} /> : null;
   const live = <LiveCamCard x={x} />;
+  const scene3d = x.id === MY_ID ? null : <Scene3DCard x={x} f={f} wide={wide} />;
   const push = x.id === MY_ID ? null : <PushCard spot={x} />;
   const shareRow = <ShareRow x={x} f={f} />;
   const history = (
@@ -452,7 +454,7 @@ export function Detail({ id, event, date, nav, wide }: { id: string; event?: 'su
     </Card>
   );
   if (wide) {
-    const left = <>{hero}{evChips}{actions}{shareRow}{live}{summary}{probs}{drive}{nowcast}{risk}{shoot}</>;
+    const left = <>{hero}{evChips}{actions}{shareRow}{live}{scene3d}{summary}{probs}{drive}{nowcast}{risk}{shoot}</>;
     const right = <>{trend}{light}{night}{hitrate}{cond}{path}{push}{history}</>;
     return <Grid wide ratio={[6, 5]}>{[left, right]}</Grid>;
   }
@@ -468,7 +470,7 @@ export function Detail({ id, event, date, nav, wide }: { id: string; event?: 'su
       {hero}
       {evChips}
       <Segment items={tabs.map((t) => ({ ...t, color: T.sunset }))} value={tabSel} onChange={setTab} />
-      {tabSel === 'today' && <>{live}{probs}{summary}{drive}{nowcast}{risk}{cond}</>}
+      {tabSel === 'today' && <>{live}{scene3d}{probs}{summary}{drive}{nowcast}{risk}{cond}</>}
       {tabSel === 'trend' && <>{trend}{hitrate}{path}{push}</>}
       {tabSel === 'shoot' && <>{light}{shoot}</>}
       {tabSel === 'night' && night}

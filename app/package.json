@@ -22,13 +22,16 @@
   "devDependencies": {
     "@types/leaflet": "1.9",
     "@types/react": "~19.3.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0",
     "typescript": "~6.0.3"
   },
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "scene3d": "esbuild scene3d/main.js --bundle --minify --format=esm --target=es2020 --outfile=public/scene3d/scene3d.js"
   },
   "private": true
 }
