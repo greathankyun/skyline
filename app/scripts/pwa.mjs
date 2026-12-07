@@ -39,11 +39,10 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET')return;
-  // 頁面本身走網路優先：有網路就拿最新版，離線才用快取，避免更新後還看到舊版
-  // 只有 App 主頁走這段；其他頁面（例如 iframe 裡的 3D 示意圖 scene3d/）直接走網路，不能被換成主頁
-  if(e.request.mode==='navigate'&&u.pathname!=='${BASE}'&&u.pathname!=='${BASE}index.html')return;
+  // 頁面導覽完全交給瀏覽器（永遠拿最新版）；只有離線時才用快取的主頁。
+  // iframe 裡的 3D 示意圖（scene3d/）等其他頁面一律不攔截。
   if(e.request.mode==='navigate'){
-    e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(CACHE).then(x=>x.put('${BASE}',c))}return r}).catch(()=>caches.match('${BASE}')));
+    if(!self.navigator.onLine&&(u.pathname==='${BASE}'||u.pathname==='${BASE}index.html'))e.respondWith(caches.match('${BASE}').then(r=>r||fetch(e.request)));
     return;
   }
   if(u.origin===location.origin&&!u.pathname.endsWith('data.json')&&!u.pathname.endsWith('version.json')){
@@ -79,7 +78,7 @@ input::placeholder{color:#6B7891}
 input:focus-visible{outline:none!important}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
-<script>if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('${BASE}sw.js',{scope:'${BASE}',updateViaCache:'none'}).then(r=>r&&r.update()).catch(()=>{}))}</script>
+<script>if(location.search.includes('reset=1')&&'serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))).then(()=>caches.keys()).then(ks=>Promise.all(ks.map(k=>caches.delete(k)))).finally(()=>location.replace('${BASE}')))}else if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('${BASE}sw.js',{scope:'${BASE}',updateViaCache:'none'}).then(r=>r&&r.update()).catch(()=>{}))}</script>
 `;
 html = html.replace('</head>', head + '</head>');
 writeFileSync(join(DIST, 'index.html'), html);

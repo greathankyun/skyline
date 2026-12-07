@@ -5,7 +5,7 @@ import { View, Text, Pressable, Platform, Linking, AppState } from 'react-native
 import { T, Icon } from './theme';
 import { useApp } from './data';
 
-export const APP_VERSION = '0.9.2';
+export const APP_VERSION = '0.9.3';
 const VERSION_URL = 'https://greathankyun.github.io/skyline/version.json';
 const APK_URL = 'https://github.com/greathankyun/skyline/releases/download/android-latest/Skyline.apk';
 const newer = (a: string, b: string) => {
