@@ -1090,5 +1090,369 @@
 "event": "sunset",
 "pred": 12,
 "obs": 5
+},
+{
+"date": "2026-12-08",
+"spot": "alishan",
+"event": "sunrise",
+"pred": 46,
+"obs": 55
+},
+{
+"date": "2026-12-08",
+"spot": "beimen",
+"event": "sunset",
+"pred": 16,
+"obs": 22
+},
+{
+"date": "2026-12-08",
+"spot": "bitou",
+"event": "sunrise",
+"pred": 7,
+"obs": 22
+},
+{
+"date": "2026-12-08",
+"spot": "dongshi",
+"event": "sunset",
+"pred": 17,
+"obs": 36
+},
+{
+"date": "2026-12-08",
+"spot": "fuguijiao",
+"event": "sunrise",
+"pred": 29,
+"obs": 83
+},
+{
+"date": "2026-12-08",
+"spot": "fuguijiao",
+"event": "sunset",
+"pred": 12,
+"obs": 2
+},
+{
+"date": "2026-12-08",
+"spot": "gaomei",
+"event": "sunset",
+"pred": 20,
+"obs": 24
+},
+{
+"date": "2026-12-08",
+"spot": "guanshan",
+"event": "sunset",
+"pred": 15,
+"obs": 15
+},
+{
+"date": "2026-12-08",
+"spot": "guanyinshan",
+"event": "sunset",
+"pred": 13,
+"obs": 4
+},
+{
+"date": "2026-12-08",
+"spot": "hehuan",
+"event": "sunrise",
+"pred": 48,
+"obs": 35
+},
+{
+"date": "2026-12-08",
+"spot": "hehuan",
+"event": "sunset",
+"pred": 18,
+"obs": 19
+},
+{
+"date": "2026-12-08",
+"spot": "heping",
+"event": "sunrise",
+"pred": 7,
+"obs": 19
+},
+{
+"date": "2026-12-08",
+"spot": "jialulan",
+"event": "sunrise",
+"pred": 16,
+"obs": 22
+},
+{
+"date": "2026-12-08",
+"spot": "jiufen",
+"event": "sunset",
+"pred": 3,
+"obs": 46
+},
+{
+"date": "2026-12-08",
+"spot": "kuibishan",
+"event": "sunrise",
+"pred": 33,
+"obs": 51
+},
+{
+"date": "2026-12-08",
+"spot": "longpan",
+"event": "sunrise",
+"pred": 15,
+"obs": 51
+},
+{
+"date": "2026-12-08",
+"spot": "lyudao",
+"event": "sunrise",
+"pred": 26,
+"obs": 22
+},
+{
+"date": "2026-12-08",
+"spot": "lyudao",
+"event": "sunset",
+"pred": 16,
+"obs": 15
+},
+{
+"date": "2026-12-08",
+"spot": "nanliao",
+"event": "sunset",
+"pred": 23,
+"obs": 35
+},
+{
+"date": "2026-12-08",
+"spot": "qingjing",
+"event": "sunrise",
+"pred": 66,
+"obs": 71
+},
+{
+"date": "2026-12-08",
+"spot": "qingjing",
+"event": "sunset",
+"pred": 18,
+"obs": 19
+},
+{
+"date": "2026-12-08",
+"spot": "qingshui",
+"event": "sunrise",
+"pred": 32,
+"obs": 38
+},
+{
+"date": "2026-12-08",
+"spot": "qixingshan",
+"event": "sunrise",
+"pred": 30,
+"obs": 78
+},
+{
+"date": "2026-12-08",
+"spot": "qixingshan",
+"event": "sunset",
+"pred": 12,
+"obs": 4
+},
+{
+"date": "2026-12-08",
+"spot": "qixingtan",
+"event": "sunrise",
+"pred": 33,
+"obs": 17
+},
+{
+"date": "2026-12-08",
+"spot": "sandiaojiao",
+"event": "sunrise",
+"pred": 27,
+"obs": 76
+},
+{
+"date": "2026-12-08",
+"spot": "sanxiantai",
+"event": "sunrise",
+"pred": 18,
+"obs": 19
+},
+{
+"date": "2026-12-08",
+"spot": "shitiping",
+"event": "sunrise",
+"pred": 47,
+"obs": 54
+},
+{
+"date": "2026-12-08",
+"spot": "shoushan",
+"event": "sunset",
+"pred": 17,
+"obs": 21
+},
+{
+"date": "2026-12-08",
+"spot": "sizihwan",
+"event": "sunset",
+"pred": 17,
+"obs": 21
+},
+{
+"date": "2026-12-08",
+"spot": "sunmoonlake",
+"event": "sunrise",
+"pred": 55,
+"obs": 75
+},
+{
+"date": "2026-12-08",
+"spot": "taimali",
+"event": "sunrise",
+"pred": 17,
+"obs": 69
+},
+{
+"date": "2026-12-08",
+"spot": "taipei101",
+"event": "sunset",
+"pred": 24,
+"obs": 21
+},
+{
+"date": "2026-12-08",
+"spot": "taipingshan",
+"event": "sunrise",
+"pred": 36,
+"obs": 61
+},
+{
+"date": "2026-12-08",
+"spot": "tamsui",
+"event": "sunset",
+"pred": 12,
+"obs": 4
+},
+{
+"date": "2026-12-08",
+"spot": "tataka",
+"event": "sunrise",
+"pred": 49,
+"obs": 53
+},
+{
+"date": "2026-12-08",
+"spot": "tataka",
+"event": "sunset",
+"pred": 14,
+"obs": 19
+},
+{
+"date": "2026-12-08",
+"spot": "waiao",
+"event": "sunrise",
+"pred": 30,
+"obs": 23
+},
+{
+"date": "2026-12-08",
+"spot": "wanggaoliao",
+"event": "sunset",
+"pred": 19,
+"obs": 21
+},
+{
+"date": "2026-12-08",
+"spot": "wanggong",
+"event": "sunset",
+"pred": 19,
+"obs": 36
+},
+{
+"date": "2026-12-08",
+"spot": "wenhua",
+"event": "sunset",
+"pred": 12,
+"obs": 4
+},
+{
+"date": "2026-12-08",
+"spot": "xiangshan",
+"event": "sunset",
+"pred": 20,
+"obs": 17
+},
+{
+"date": "2026-12-08",
+"spot": "xiaoliuqiu",
+"event": "sunset",
+"pred": 15,
+"obs": 16
+},
+{
+"date": "2026-12-08",
+"spot": "xiding",
+"event": "sunrise",
+"pred": 32,
+"obs": 20
+},
+{
+"date": "2026-12-08",
+"spot": "xiding",
+"event": "sunset",
+"pred": 10,
+"obs": 18
+},
+{
+"date": "2026-12-08",
+"spot": "xiyu",
+"event": "sunrise",
+"pred": 32,
+"obs": 22
+},
+{
+"date": "2026-12-08",
+"spot": "xiyu",
+"event": "sunset",
+"pred": 19,
+"obs": 54
+},
+{
+"date": "2026-12-08",
+"spot": "yongan",
+"event": "sunset",
+"pred": 18,
+"obs": 26
+},
+{
+"date": "2026-12-08",
+"spot": "yuanfeng",
+"event": "sunrise",
+"pred": 69,
+"obs": 76
+},
+{
+"date": "2026-12-08",
+"spot": "yuanfeng",
+"event": "sunset",
+"pred": 18,
+"obs": 19
+},
+{
+"date": "2026-12-08",
+"spot": "yuguang",
+"event": "sunset",
+"pred": 15,
+"obs": 41
+},
+{
+"date": "2026-12-08",
+"spot": "zhongzheng",
+"event": "sunset",
+"pred": 3,
+"obs": 41
 }
 ]
