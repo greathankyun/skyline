@@ -1,0 +1,366 @@
+{
+"tamsui|sunset": {
+"score": 12,
+"time": "17:05",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"gaomei|sunset": {
+"score": 13,
+"time": "17:10",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"beimen|sunset": {
+"score": 54,
+"time": "17:14",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"sizihwan|sunset": {
+"score": 63,
+"time": "17:15",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"xiyu|sunrise": {
+"score": 17,
+"time": "06:34",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"xiyu|sunset": {
+"score": 9,
+"time": "17:17",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"bitou|sunrise": {
+"score": 3,
+"time": "06:28",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"qixingtan|sunrise": {
+"score": 7,
+"time": "06:26",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"sanxiantai|sunrise": {
+"score": 32,
+"time": "06:26",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"hehuan|sunrise": {
+"score": 8,
+"time": "06:29",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"hehuan|sunset": {
+"score": 27,
+"time": "17:08",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"alishan|sunrise": {
+"score": 11,
+"time": "06:28",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"fuguijiao|sunrise": {
+"score": 13,
+"time": "06:30",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"fuguijiao|sunset": {
+"score": 15,
+"time": "17:05",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"guanyinshan|sunset": {
+"score": 15,
+"time": "17:05",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"xiangshan|sunset": {
+"score": 14,
+"time": "17:06",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"qixingshan|sunrise": {
+"score": 15,
+"time": "06:30",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"qixingshan|sunset": {
+"score": 15,
+"time": "17:05",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"jiufen|sunset": {
+"score": 13,
+"time": "17:05",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"heping|sunrise": {
+"score": 4,
+"time": "06:28",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"sandiaojiao|sunrise": {
+"score": 16,
+"time": "06:27",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"waiao|sunrise": {
+"score": 3,
+"time": "06:28",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"taipingshan|sunrise": {
+"score": 10,
+"time": "06:28",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"yongan|sunset": {
+"score": 13,
+"time": "17:08",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"nanliao|sunset": {
+"score": 14,
+"time": "17:08",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"wanggaoliao|sunset": {
+"score": 14,
+"time": "17:10",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"qingjing|sunrise": {
+"score": 7,
+"time": "06:28",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"qingjing|sunset": {
+"score": 39,
+"time": "17:09",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"sunmoonlake|sunrise": {
+"score": 13,
+"time": "06:29",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"tataka|sunrise": {
+"score": 11,
+"time": "06:28",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"tataka|sunset": {
+"score": 45,
+"time": "17:11",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"wanggong|sunset": {
+"score": 12,
+"time": "17:12",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"dongshi|sunset": {
+"score": 37,
+"time": "17:14",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"yuguang|sunset": {
+"score": 26,
+"time": "17:15",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"xiaoliuqiu|sunset": {
+"score": 20,
+"time": "17:15",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"guanshan|sunset": {
+"score": 19,
+"time": "17:15",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"longpan|sunrise": {
+"score": 12,
+"time": "06:26",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"taimali|sunrise": {
+"score": 14,
+"time": "06:26",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"jialulan|sunrise": {
+"score": 29,
+"time": "06:26",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"lyudao|sunrise": {
+"score": 18,
+"time": "06:25",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"lyudao|sunset": {
+"score": 17,
+"time": "17:10",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"shitiping|sunrise": {
+"score": 9,
+"time": "06:26",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"qingshui|sunrise": {
+"score": 8,
+"time": "06:27",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"kuibishan|sunrise": {
+"score": 13,
+"time": "06:33",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"taipei101|sunset": {
+"score": 15,
+"time": "17:06",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"wenhua|sunset": {
+"score": 15,
+"time": "17:05",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"zhongzheng|sunset": {
+"score": 10,
+"time": "17:05",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"shoushan|sunset": {
+"score": 63,
+"time": "17:15",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"yuanfeng|sunrise": {
+"score": 7,
+"time": "06:28",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"yuanfeng|sunset": {
+"score": 40,
+"time": "17:09",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"xiding|sunrise": {
+"score": 8,
+"time": "06:29",
+"azimuth": 115,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+},
+"xiding|sunset": {
+"score": 26,
+"time": "17:12",
+"azimuth": 245,
+"run": "2026-12-12T17:46+08:00",
+"model_version": "2026.12-r2"
+}
+}
