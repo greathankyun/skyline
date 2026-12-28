@@ -153,3 +153,51 @@ Composition: one strong focal subject, big and confident, few elements, harmonio
 Avoid: text, letters, frame, border, rounded canvas corners, phone mockup, sun ray sticks, cartoon cloud with sun weather symbol, neon outline, clutter, photo realism, resemblance to any existing brand logo.
 Subject: one sweeping, silky wave of cloud that curls gracefully around a glowing golden sun nestled in its curve, like a pearl. Sculpted soft 3D form with smooth violet-to-coral gradient, single iconic silhouette, dark indigo background.
 ~~~
+
+# 第三輪：27 個方向的探索總覽
+
+路線與構想全由 Codex 自選，未經篩選。編號由左到右、由上到下為 1～9。
+
+給 Codex 的提示：
+
+~~~text
+為台灣的天空預測 App「天際 Skyline」（日出夕陽、遠眺、夜景、雲海）設計品牌 logo 兼 App 圖示。要的是有記憶點的標誌，不是一張風景畫。美感由你全權決定。
+請用內建生圖工具直接生 3 張探索總覽圖，每張是 3x3 共 9 個不同的 logo 圖示，格子排列整齊、間距清楚。三張各走一條完全不同的美術路線，路線由你自己選。
+最後依生成順序告訴我三張各是什麼路線。
+~~~
+
+Codex 三張共用的生圖提示詞開頭：
+
+~~~text
+Square brand exploration sheet for 天際 Skyline, Taiwanese sky visibility and sunrise, sunset, night view and cloud sea forecast app. EXACTLY nine different professional logo symbols in precise 3 by 3 grid on a single square canvas. Equal optical sizes, generous identical gutters and outer margins. No words, captions, numbers, mockups, borders or grid lines. Each a memorable iconic silhouette immediately legible at 32px, no landscape illustrations.
+~~~
+
+## 第三輪 1. 極簡幾何｜Swiss Modernism：深藍單色、幾何切割與負空間。
+
+![總覽 1](round3-sheet-1.png)
+
+Codex 自己寫的生圖提示詞：
+
+~~~text
+Direction 1. Swiss modernist corporate identity archive. Pure flat midnight navy ink on warm ivory paper background, unboxed standalone marks. Rigorous bold geometric negative space, confident thick strokes. Nine radically distinct constructions in reading order: S carved by rising sun and horizon, striped half disk optical mirage, angular folded twin peak monogram, circular eclipse with cloud cutout, four point star between two opposing arcs, ascending stair of three oblique rays, eye formed by two horizon crescents and sun pupil, triangular mountain split by sinuous mist, abstract bird formed by two intersecting orbits. Strict two tone, beautifully balanced timeless graphic design.
+~~~
+
+## 第三輪 2. 極光琉璃｜Spectral Glass：透明材質、光線折射和冷暖漸層。
+
+![總覽 2](round3-sheet-2.png)
+
+Codex 自己寫的生圖提示詞：
+
+~~~text
+Direction 2. Nine premium rounded square app tiles on charcoal black sheet. Luminous spectral glass sculptural glyphs floating on deep ink violet tiles. Iridescent translucent edges and rich gradients from molten tangerine to electric orchid and ice cyan. Restrained, crisp large singular abstract forms, straight on. Nine very different shapes: folded aurora ribbon S, glowing orb sliced by refracting horizontal prism, luminous four point north star with curved trail, plump looping continuous cloud knot, stack of three hovering lenticular discs, twisted glass crescent around pearl, radiant scalloped solar corona ring, folded origami mountain chevron, vertical oval portal with sunset light rippling at its base. Luxury digital product identity.
+~~~
+
+## 第三輪 3. 台味復古｜Retro Mascot：台灣復古印刷與招牌的色塊、粗輪廓、擬人角色。
+
+![總覽 3](round3-sheet-3.png)
+
+Codex 自己寫的生圖提示詞：
+
+~~~text
+Direction 3. Playful original mascot marks inspired by vintage Taiwanese fruit crate labels and 1970s screen printed shop signs, flat spot colors vermilion tomato, yolk yellow, rich peacock teal and creamy white. Very bold dark teal hand drawn contours, charming expressive faces, punchy graphic wit. Unboxed die cut silhouettes directly on warm cream background. No shadows. Nine distinct compact characters, heads only: smiling rising sun wearing cloud sunglasses, white fluffy cloud peering through binoculars, Formosan black bear with a crescent moon bib and star eyes, winking mountain with cloud moustache, Taiwan blue magpie profile carrying the sun in its beak, dreamy crescent moon in cloud nightcap, anthropomorphic red four point sparkle with big eyes, round owl with sun and moon as its two eyes, joyful leaping cloud whale spouting three sun rays. Simplify each into a striking chunky brand icon, minimal details.
+~~~
