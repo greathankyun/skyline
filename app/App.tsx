@@ -155,7 +155,7 @@ function Shell() {
   const toTop = () => scroller.current?.scrollTo({ y: 0, animated: false });
   const nav: Nav = {
     go: useCallback((r: Route) => { setStack([r]); setMenu(null); toTop(); }, []),
-    openSpot: useCallback((id, event, date) => { setStack((s) => [...s, { tab: s[s.length - 1].tab, detail: { id, event, date } }]); setMenu(null); toTop(); }, []),
+    openSpot: useCallback((id, event, date) => { setStack((s) => [...s, { tab: s[s.length - 1].tab, kind: s[s.length - 1].kind, detail: { id, event, date } }]); setMenu(null); toTop(); }, []),
     back: useCallback(() => { setStack((s) => (s.length > 1 ? s.slice(0, -1) : s)); toTop(); }, []),
   };
   const tab = TABS.find((t) => t.key === route.tab)!;
@@ -168,7 +168,7 @@ function Shell() {
   const body = route.detail
     ? <Detail key={JSON.stringify(route.detail)} {...route.detail} nav={nav} wide={wide} />
     : route.tab === 'home' ? <Home nav={nav} size={size} />
-    : route.tab === 'rank' ? <Rank nav={nav} wide={wide} />
+    : route.tab === 'rank' ? <Rank key={route.kind ?? 'all'} nav={nav} wide={wide} initial={route.kind} />
     : route.tab === 'map' ? <MapScreen nav={nav} wide={wide} />
     : route.tab === 'plan' ? <Plan nav={nav} wide={wide} />
     : <Me nav={nav} wide={wide} />;
@@ -196,7 +196,7 @@ function Shell() {
                 </Pressable>
               );
             })}
-            <View style={st.sideItem} accessibilityState={{ disabled: true }}>
+            <View style={[st.sideItem, { gap: 8 }]} accessibilityState={{ disabled: true }}>
               <Icon name="images-outline" size={20} color={T.dim} />
               <Text style={[st.sideTxt, { color: T.dim }]} numberOfLines={1}>觀測紀錄</Text>
               <Text style={st.soon}>尚未啟用</Text>

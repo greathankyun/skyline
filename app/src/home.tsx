@@ -22,13 +22,13 @@ function Missing({ load, empty }: { load: Load; empty: string }) {
   return <Text style={[ds.body, { color: T.dim }]}>{empty}</Text>;
 }
 
-/** 依日期取各景點某事件的排行（已過的排在後面） */
-export function useDayRanking(date: string, event?: Ev) {
+/** 依日期取各景點某事件的排行；已結束的場次不推薦 */
+function useDayRanking(date: string, event?: Ev) {
   const { spots, now } = useApp();
   return useMemo(() => spots
     .map((x) => ({ x, f: pickForecast(x, date, event) }))
-    .filter((r): r is { x: Spot; f: Forecast } => !!r.f)
-    .sort((a, b) => Number(isPast(a.f, now)) - Number(isPast(b.f, now)) || b.f.score - a.f.score), [spots, date, event, now]);
+    .filter((r): r is { x: Spot; f: Forecast } => !!r.f && !isPast(r.f, now))
+    .sort((a, b) => b.f.score - a.f.score), [spots, date, event, now]);
 }
 
 /** 日出／夕陽入口卡：分數、機率、信心分開標示，底部固定一顆實心按鈕 */
@@ -37,7 +37,7 @@ function SunCard({ f, event, spot, today, past, pick, onPress, small, row, load 
   const c = evColor(event), name = evName(event);
   const soon = f && !past && !(small && row) ? untilText(f, now) : null;
   return (
-    <Pressable onPress={onPress} disabled={!onPress} accessibilityRole="button" accessibilityLabel={f ? `查看${name}預測：${f.time}，${f.score} 分，${f.grade}${pick ? `，${pick}` : ''}` : `${name}預測`}
+    <Pressable onPress={onPress} disabled={!onPress} accessibilityRole="button" accessibilityLabel={f ? `查看${name}預測：${f.time}，${f.score} 分，${f.grade}${f.p_good != null ? `，很美機率 ${f.p_good}%` : ''}，預報${confidence(f, today).label}${past ? '，已結束' : pick ? `，${pick}` : ''}` : `${name}預測`}
       style={({ hovered, pressed }: any) => [st.sun, row && { flexBasis: 0 }, { borderColor: c + '59' }, (hovered || pressed) && !!onPress && { borderColor: c, backgroundColor: T.card2 }]}>
       <View style={[st.sunTop, small && { height: 64, paddingHorizontal: 14 }]}>
         <Image source={spotImage(event, spot).src} style={{ position: 'absolute', top: 0, left: '-4%', width: '104%', height: '100%' }} resizeMode="cover" />
@@ -169,6 +169,7 @@ export function Home({ nav, size }: { nav: Nav; size: Size }) {
   // 沒手動選過時，排行跟著接下來還看得到、分數較高的那一場
   const next = [set, rise].filter((f): f is Forecast => !!f && !isPast(f, now)).sort((a, b) => b.score - a.score)[0];
   const rankEv: Ev = rankPick ?? (next?.event as Ev | undefined) ?? 'sunset';
+  const tomorrow = app.dates.find((d) => d > today);
   const ranking = useDayRanking(date, rankEv).slice(0, 3);
   const open = (f: Forecast) => nav.openSpot(spot?.id ?? MY_ID, f.event, f.date);
 
@@ -183,12 +184,17 @@ export function Home({ nav, size }: { nav: Nav; size: Size }) {
   );
   const reco = (
     <Card style={wide ? { flex: 1.25, minWidth: 0 } : undefined}>
-      <CardHead icon="trophy" title={`${day}推薦景點`} right={<LinkBtn label="完整排行" onPress={() => nav.go({ tab: 'rank' })} />} />
+      <CardHead icon="trophy" title={`${day}推薦景點`} right={<LinkBtn label="完整排行" onPress={() => nav.go({ tab: 'rank', kind: rankEv })} />} />
       <View style={{ marginBottom: 8 }}>
         <Segment items={[{ key: 'sunrise' as Ev, label: '日出', color: T.sunrise }, { key: 'sunset' as Ev, label: '夕陽', color: T.sunset }]} value={rankEv} onChange={setRankPick} />
       </View>
       {!sp.data ? <StateCard kind={sp.err ? 'error' : 'loading'} text={sp.err ?? '載入景點預測中…'} onRetry={sp.err ? sp.reload : undefined} /> :
-        ranking.length === 0 ? <StateCard kind="empty" text="這一天沒有景點預測。" /> :
+        ranking.length === 0 ? (
+          <View style={{ gap: 8 }}>
+            <StateCard kind="empty" text={date === today ? `今天的${evName(rankEv)}都已結束。` : '這一天沒有景點預測。'} />
+            {date === today && tomorrow && <LinkBtn label={`看明天的${evName(rankEv)}`} onPress={() => { setRankPick(rankEv); app.setDate(tomorrow); }} />}
+          </View>
+        ) :
         ranking.map((r, i) => (
           <RankLine key={r.x.id} rank={i + 1} x={r.x} f={r.f} today={today} brief fav={favs.includes(r.x.id)} onFav={() => toggleFav(r.x.id)} onPress={() => nav.openSpot(r.x.id, r.f.event, r.f.date)} />
         ))}
