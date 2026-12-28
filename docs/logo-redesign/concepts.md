@@ -201,3 +201,27 @@ Codex 自己寫的生圖提示詞：
 ~~~text
 Direction 3. Playful original mascot marks inspired by vintage Taiwanese fruit crate labels and 1970s screen printed shop signs, flat spot colors vermilion tomato, yolk yellow, rich peacock teal and creamy white. Very bold dark teal hand drawn contours, charming expressive faces, punchy graphic wit. Unboxed die cut silhouettes directly on warm cream background. No shadows. Nine distinct compact characters, heads only: smiling rising sun wearing cloud sunglasses, white fluffy cloud peering through binoculars, Formosan black bear with a crescent moon bib and star eyes, winking mountain with cloud moustache, Taiwan blue magpie profile carrying the sun in its beak, dreamy crescent moon in cloud nightcap, anthropomorphic red four point sparkle with big eyes, round owl with sun and moon as its two eyes, joyful leaping cloud whale spouting three sun rays. Simplify each into a striking chunky brand icon, minimal details.
 ~~~
+
+## 第三輪 4. 讓 Codex 自己畫、自己看、自己改
+
+![總覽 4](round3-sheet-4.png)
+
+三次獨立執行共 15 張單獨的圖，程式只負責排版。由左到右、由上到下為 1～15。
+
+1～3：
+
+~~~text
+幫我的 App「天際 Skyline」設計 logo（App 圖示）。它是台灣的天空預測 App，告訴大家什麼時候去看日出夕陽、遠眺、夜景、雲海最美。 請用內建生圖工具畫 3 個不同的版本，每張一個正方形圖示。
+~~~
+
+4～9：
+
+~~~text
+幫我的 App「天際 Skyline」設計 logo（App 圖示）。它是台灣的天空預測 App，告訴大家什麼時候去看日出夕陽、遠眺、夜景、雲海最美。 風格完全由你決定，不要有限制，放開來畫。請用內建生圖工具畫，每畫完一張就用設計總監的眼光看成品，不滿意就改到你願意放進作品集為止。最多生 6 張，最後告訴我你最滿意的 2 張是第幾張、為什麼。
+~~~
+
+10～15（附前兩輪總覽圖請它檢討後拋開）：
+
+~~~text
+幫我的 App「天際 Skyline」設計 logo（App 圖示）。它是台灣的天空預測 App，告訴大家什麼時候去看日出夕陽、遠眺、夜景、雲海最美。 附圖是前兩輪的提案，使用者說全部都不好看、很醜。請先看出它們為什麼不像一個好 logo，然後完全拋開它們，重新設計。請用內建生圖工具畫，看成品、自我批評、再改。最多生 6 張，最後告訴我你最滿意的 2 張是第幾張、為什麼。
+~~~
