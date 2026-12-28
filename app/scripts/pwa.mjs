@@ -5,6 +5,10 @@ import { join, relative } from 'node:path';
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const BASE = '/skyline/';
 
+// 圖示網址帶版本號，已安裝的 PWA 才會發現圖示換了
+const APP_VERSION = JSON.parse(readFileSync(new URL('../app.json', import.meta.url), 'utf8')).expo.version;
+const icon = (f) => `${BASE}${f}?v=${APP_VERSION}`;
+
 const manifest = {
   name: '天際 Skyline',
   short_name: 'Skyline',
@@ -16,8 +20,9 @@ const manifest = {
     background_color: '#090D18',
   theme_color: '#090D18',
   icons: [
-    { src: BASE + 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-    { src: BASE + 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+    { src: icon('icon-192.png'), sizes: '192x192', type: 'image/png', purpose: 'any' },
+    { src: icon('icon-512.png'), sizes: '512x512', type: 'image/png', purpose: 'any' },
+    { src: icon('icon-maskable-512.png'), sizes: '512x512', type: 'image/png', purpose: 'maskable' },
   ],
 };
 writeFileSync(join(DIST, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2));
@@ -60,7 +65,7 @@ html = html.replace('<html lang="en">', '<html lang="zh-Hant-TW">');
 html = html.replace('content="width=device-width, initial-scale=1, shrink-to-fit=no"', 'content="width=device-width, initial-scale=1, viewport-fit=cover"');
 const head = `
 <link rel="manifest" href="${BASE}manifest.webmanifest">
-<link rel="apple-touch-icon" href="${BASE}apple-touch-icon.png">
+<link rel="apple-touch-icon" href="${icon('apple-touch-icon.png')}">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
