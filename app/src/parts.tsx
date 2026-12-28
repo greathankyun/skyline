@@ -81,6 +81,7 @@ export function Conditions({ f }: { f: Forecast }) {
         <Cond icon="leaf-outline" label="氣膠 AOD" value={f.aod.toFixed(2)} />
         <Cond icon="water-outline" label="濕度" value={`${f.rh}%`} />
         <Cond icon="speedometer-outline" label="PM2.5" value={f.pm25 == null ? '—' : `${f.pm25}`} />
+        {f.temp != null && <Cond icon="thermometer-outline" label="氣溫" value={`${f.temp}°C`} />}
       </View>
       {f.fog && <Text style={[ds.small, { color: T.sunrise, marginTop: 4 }]}>清晨可能起霧</Text>}
     </View>

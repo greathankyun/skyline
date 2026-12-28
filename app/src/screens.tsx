@@ -17,7 +17,7 @@ import { NightCard, ViewRank, MeteorCard, LiveCamCard, seaGrade, HitRateCard, Ri
 import { SmartMap } from './map';
 import { EventCard, ProbTiles, Conditions, SpotRow, TrendChart, PathProfile, Reasons, PeakNote, evIcon } from './parts';
 
-export type Route = { tab: Tab; detail?: { id: string; event?: 'sunrise' | 'sunset'; date?: string } };
+export type Route = { tab: Tab; kind?: 'sunrise' | 'sunset'; detail?: { id: string; event?: 'sunrise' | 'sunset'; date?: string } };
 export type Tab = 'home' | 'rank' | 'map' | 'plan' | 'me';
 export type Nav = { go: (r: Route) => void; openSpot: (id: string, event?: 'sunrise' | 'sunset', date?: string) => void; back: () => void };
 
@@ -83,10 +83,10 @@ function useRanking(date: string, kind: Kind, area: string, sort: Sort) {
 
 const AREAS = ['全部', '北部', '中部', '南部', '東部', '離島'];
 
-export function Rank({ nav, wide }: { nav: Nav; wide: boolean }) {
+export function Rank({ nav, wide, initial }: { nav: Nav; wide: boolean; initial?: 'sunrise' | 'sunset' }) {
   const { spots, sp, today, favs, toggleFav, date: d, setDate, dates, distKm } = useApp();
   const hasLoc = spots.length > 0 && distKm(spots[0]) != null;
-  const [kind, setKind] = useState<Kind>('all');
+  const [kind, setKind] = useState<Kind>(initial ?? 'all');
   const [area, setArea] = useState('全部');
   const [sort, setSort] = useState<Sort>('score');
   const rows = useRanking(d, kind, area, sort);
