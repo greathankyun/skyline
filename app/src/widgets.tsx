@@ -3,8 +3,8 @@ import React, { useState } from 'react';
 import { View, Text, Pressable, StyleSheet, Platform, Image } from 'react-native';
 import Svg, { Defs, LinearGradient as SvgLG, RadialGradient, Stop, Rect, Path, Circle, Line, Text as SvgText, G } from 'react-native-svg';
 import type { Forecast, Spot } from './lib/model';
-import { T, ds, Card, GradePill, Icon, SkyStrip, evColor, evName, gradeColor, dayLabel, weekday, sceneFor, spotImage, type IconName } from './theme';
-import { SVG_FONT, evIcon } from './parts';
+import { T, ds, Card, GradePill, Icon, SkyStrip, evColor, evName, gradeColor, dayLabel, weekday, spotImage, type IconName } from './theme';
+import { SVG_FONT } from './parts';
 import { confidence } from './lib/confidence';
 import { LinearGradient as LinearGradientRN } from 'expo-linear-gradient';
 
@@ -134,28 +134,8 @@ export function TrendLine({ fs, today, height = 220, onOpen }: { fs: Forecast[];
   );
 }
 
-/** 推薦景點卡（橫向） */
-export function RecoCard({ rank, x, f, onPress, style }: { rank: number; x: Spot; f: Forecast; onPress: () => void; style?: any }) {
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`第 ${rank} 名 ${x.name} ${f.score} 分`}
-      style={({ hovered }: any) => [st.reco, hovered && { borderColor: 'rgba(170,190,235,0.4)' }, style]}>
-      <View style={{ height: 84, borderRadius: 14, overflow: 'hidden' }}>
-        <Image source={spotImage(f.event, x).src} style={[StyleSheet.absoluteFill, { width: "100%", height: "100%" }]} resizeMode="cover" />
-        <SkyStrip colors={f.colors} height={6} style={{ position: 'absolute', left: 0, right: 0, bottom: 0, borderRadius: 0 }} />
-        <View style={st.rankBadge}><Text style={st.rankBadgeTxt}>{rank}</Text></View>
-        <View style={st.recoEv}><Icon name={evIcon(f.event)} size={13} color="#fff" /><Text style={st.recoEvTxt}>{evName(f.event)} {f.time}</Text></View>
-      </View>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 8 }}>
-        <Text style={st.recoName} numberOfLines={1}>{x.name}</Text>
-        <Text style={[st.recoScore, { color: gradeColor(f.score) }]}>{f.score}<Text style={{ fontSize: 12, color: T.muted }}> 分</Text></Text>
-      </View>
-      <Text style={ds.small} numberOfLines={1}>{x.region} · {f.palette}</Text>
-    </Pressable>
-  );
-}
-
 /** 排行預覽列：前三名用獎牌圖示 */
-export function RankLine({ rank, x, f, onPress, fav, onFav, today, note, badge }: { rank: number; x: Spot; f: Forecast; onPress: () => void; fav?: boolean; onFav?: () => void; today: string; note?: string; badge?: React.ReactNode }) {
+export function RankLine({ rank, x, f, onPress, fav, onFav, today, note, badge, brief }: { brief?: boolean; rank: number; x: Spot; f: Forecast; onPress: () => void; fav?: boolean; onFav?: () => void; today: string; note?: string; badge?: React.ReactNode }) {
   const medal = ['#F6BD77', '#C9D2E3', '#D9905E'][rank - 1];
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`第 ${rank} 名 ${x.name} ${evName(f.event)} ${f.score} 分 ${f.grade}`}
@@ -169,7 +149,7 @@ export function RankLine({ rank, x, f, onPress, fav, onFav, today, note, badge }
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>
         <Text style={st.rname} numberOfLines={1}>{x.name}</Text>
-        <Text style={ds.small} numberOfLines={1}>{x.region} · {dayLabel(f.date, today, false)}{evName(f.event)} {f.time}{note ? ` · ${note}` : ''}</Text>
+        <Text style={ds.small} numberOfLines={1}>{x.region} · {brief ? '' : `${dayLabel(f.date, today, false)}${evName(f.event)} `}{f.time}{note ? ` · ${note}` : ''}</Text>
       </View>
       {badge}
       <View style={{ alignItems: 'flex-end', gap: 3 }}>
@@ -240,13 +220,6 @@ export function Segment<K extends string>({ items, value, onChange }: { items: {
 const st = StyleSheet.create({
   tip: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: T.card2, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8, borderWidth: 1, borderColor: T.line },
   tipTxt: { color: T.muted, fontSize: 12.5, flex: 1 },
-  reco: { flex: 1, minWidth: 140, backgroundColor: 'rgba(12,20,39,0.7)', borderRadius: 18, padding: 8, borderWidth: 1, borderColor: T.line },
-  rankBadge: { position: 'absolute', left: 8, top: 8, width: 24, height: 24, borderRadius: 12, backgroundColor: 'rgba(245,247,255,0.92)', alignItems: 'center', justifyContent: 'center' },
-  rankBadgeTxt: { color: T.bg, fontWeight: '800', fontSize: 13 },
-  recoEv: { position: 'absolute', right: 8, bottom: 8, flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: 'rgba(9,13,24,0.55)', borderRadius: 8, paddingHorizontal: 6, paddingVertical: 2 },
-  recoEvTxt: { color: '#fff', fontSize: 12, fontWeight: '600' },
-  recoName: { color: T.fg, fontSize: 14.5, fontWeight: '700', flex: 1 },
-  recoScore: { fontSize: 18, fontWeight: '800', fontVariant: ['tabular-nums'] },
   rline: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, paddingHorizontal: 6, borderRadius: 12 },
   rnum: { color: T.muted, fontWeight: '800', fontSize: 15 },
   rname: { color: T.fg, fontSize: 14.5, fontWeight: '700' },

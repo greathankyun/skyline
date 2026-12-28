@@ -78,7 +78,7 @@ input::placeholder{color:#6B7891}
 input:focus-visible{outline:none!important}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
-<script>if(location.search.includes('reset=1')&&'serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))).then(()=>caches.keys()).then(ks=>Promise.all(ks.map(k=>caches.delete(k)))).finally(()=>location.replace('${BASE}')))}else if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('${BASE}sw.js',{scope:'${BASE}',updateViaCache:'none'}).then(r=>r&&r.update()).catch(()=>{}))}</script>
+<script>if(location.search.includes('reset=1')&&'serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))).then(()=>caches.keys()).then(ks=>Promise.all(ks.map(k=>caches.delete(k)))).finally(()=>location.replace('${BASE}'))}else if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('${BASE}sw.js',{scope:'${BASE}',updateViaCache:'none'}).then(r=>r&&r.update()).catch(()=>{}))}</script>
 `;
 html = html.replace('</head>', head + '</head>');
 writeFileSync(join(DIST, 'index.html'), html);

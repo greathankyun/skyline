@@ -103,8 +103,11 @@ function useStore() {
   const [dateSel, setDate] = useState<string | null>(null);
   const today = now.slice(0, 10);
   const dates = upcomingDates(mySpot ? [mySpot, ...spots] : spots, today);
-  const date = dateSel && dates.includes(dateSel) ? dateSel : dates[0] ?? today;
   const placeSpot = findSpot(place) ?? mySpot;
+  // 今天的日出、夕陽都過了就預設看明天，不要一打開是兩張「已結束」
+  const todayFs = (placeSpot ? [placeSpot] : spots).flatMap((x) => x.forecasts.filter((f) => f.date === today));
+  const over = todayFs.length > 0 && todayFs.every((f) => isPast(f, now));
+  const date = dateSel && dates.includes(dateSel) ? dateSel : (over && dates.find((d) => d > today)) || dates[0] || today;
   const online = useOnline();
   const delta = useDelta(sp.data);
   /** 目前位置到景點的直線距離（公里）；沒有定位時為 null */
