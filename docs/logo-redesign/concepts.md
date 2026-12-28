@@ -64,3 +64,92 @@ The large empty margins are intentional; do not fill the canvas with the emblem.
 Original brief:
 Create an original app icon for Skyline, a Taiwanese sky-viewing forecast app for seas of clouds, sunrise, sunset, distant visibility and night scenery. Produce a square 1:1 image at 1024x1024 pixels or higher. Use exactly three completely flat solid colors: deep indigo #171731, luminous lavender #A19BEA and warm coral orange #FF986B. Fill the entire square canvas edge to edge with deep indigo. Center one bold abstract folded ribbon emblem representing a rolling sea of clouds spilling over a ridge. Construct a single continuous, thick, sweeping ribbon approximately 62% of the canvas width and 52% of its height. Begin with a broad blunt end near the lower left, sweep upward in one generous convex curve toward the upper right, then fold the ribbon sharply back toward the lower center to create a prominent angular triangular return. Use lavender for the wide curved front face and coral orange for the single visible folded underside. The fold must be defined solely by the meeting of the two solid color planes. Include one large open wedge of indigo negative space beneath the arch to make the silhouette distinctive. Maintain a ribbon thickness of at least 13% of the canvas width. Favor one asymmetric sculptural gesture combining a smooth outer curve with a decisive angular fold. The emblem should remain instantly recognizable at 48x48 pixels. One primary graphic only. Avoid multiple parallel waves, literal puffy cloud outlines, suns, rays, stars, mountains and additional scenery. Avoid forming a recognizable letter. No text, letters, numbers, typography, glow, gradients, shadows, simulated lighting, texture, realistic landscape, photography, 3D rendering, phone mockup, presentation board, rounded canvas corners, border or enclosing frame. Keep all foreground geometry inside the central 66% safe area. Extend the background fully to all four edges. Do not imitate any existing brand logo. Output only the finished square icon.
 ~~~
+
+# 第二輪：不設限，自由創作
+
+第一輪限制太死，已不建議採用。這一輪的圖皆由 Codex 產生，1254×1254 PNG，尚未套用到 App。
+
+## 第二輪 1. 雲上之島
+
+![雲上之島](round2-1.png)
+
+一座翡翠色的台灣高山浮出乳白雲海，像清晨醒來時，世界只剩下山頂與天空。
+
+重做一次（以前一版為參考圖）。
+
+~~~text
+The attached earlier version is beautiful in colour but busy: too many small clouds and it looks like a stock photo. Recreate it as a sculpted, art-directed masterpiece: one bigger, prouder, more elegant jade summit as the hero, surrounded by only a few very large, smooth, voluptuous clouds and a calm open turquoise sky. Magical morning light. Unmistakable at 48px.
+
+Original artistic brief:
+Create a breathtaking app icon for Skyline, a Taiwanese sky forecasting app. Imagine a solitary emerald mountain summit emerging from an immense sea of luminous ivory clouds, inspired by the steep alpine ridges of Taiwan. Seen from slightly above, the summit rises boldly through the lower center, its sharp folded slopes painted in malachite, deep pine and cool jade. The clouds curl around it in great sculptural waves, soft as whipped porcelain, catching delicate lemon-yellow morning light. Above, a small expanse of clear pale turquoise sky. Bring together the grandeur of a landscape painting and the tactile intimacy of a hand-sculpted miniature. Let the contrast between the angular mountain and the voluptuous clouds carry the entire composition. Fresh, quiet, almost impossibly beautiful. Strong silhouette and extraordinary clarity at small sizes. Square 1:1 artwork, at least 1024 × 1024 pixels, full bleed to all four edges. The artwork itself is the app icon. No text, lettering, border, rounded-square container, device or mockup.
+~~~
+
+## 第二輪 2. 日蝕之花
+
+![日蝕之花](round2-2.png)
+
+讓一輪巨大的朱紅落日與山稜交疊，將夕陽最灼熱的瞬間凝結成一枚現代印記。
+
+第一版即採用。
+
+~~~text
+Design a striking, radically simple app icon for Skyline, a Taiwanese sky forecasting app, with the visual authority of a master Japanese woodblock print and the audacity of a contemporary Swiss poster. A monumental vermilion sun fills almost the entire square, slightly off center, sinking behind two sweeping, overlapping silhouettes of Taiwanese mountain ridges. The mountains are velvety carbon black and dark oxblood, their contours carved with a few exquisite irregularities. A warm unbleached rice-paper sky glows around the red disc. Let a single slender horizontal cut of pale light slip through the mountains like a secret. Rich mineral pigments, subtle ink pooling, the faintest handmade paper grain. Bold, graphic, elemental, unforgettable from across a room. Keep the shapes generous and the composition fearless. Square 1:1, at least 1024 × 1024 pixels, artwork extending to every edge. Standalone app icon artwork with no typography, seals, frames, rounded corners, phone or presentation mockup.
+~~~
+
+## 第二輪 3. 萬家星火
+
+![萬家星火](round2-3.png)
+
+從山頂俯瞰台灣城市，蜿蜒的車流與萬家燈火像一條從地面升起的銀河。
+
+重做一次（以前一版為參考圖）。
+
+~~~text
+The attached earlier version is a stock-like night photograph and turns to mud at small size. Reimagine it from scratch as a stunning stylised illustration, not a photo: one broad, brilliant S-shaped river of golden city light, made of glowing jewel-like points, sweeps up through a velvety deep-teal valley and rises off the horizon to become the Milky Way in the night sky, ending at one brilliant star. One huge clear glowing gesture against rich dark space, with almost no other detail. Unmistakable at 48px.
+
+Original artistic brief:
+Create a cinematic nocturnal app icon for Skyline, a Taiwanese sky forecasting app. Look down from a dark mountain overlook into a vast Taiwanese city basin at midnight. A luminous river of warm champagne-gold streetlights winds in a graceful S curve from the near foreground toward the distant horizon, dissolving into thousands of tiny points of light. Above the city, a narrow band of deep petroleum-green sky holds one brilliant silvery star. The city lights and the star feel like two halves of the same constellation. Use the sumptuous blacks of large-format night photography, delicate atmospheric haze, restrained optical bloom and selective jewel-like bokeh. Let the rich near-black negative space frame the flowing golden gesture. Intimate, sophisticated, alive with the private poetry of a city after dark. Make the sweeping light trail instantly legible at icon scale. Square 1:1 image, at least 1024 × 1024 pixels, full-bleed artwork reaching all four edges. No words, logos, borders, icon container, device or mockup.
+~~~
+
+## 第二輪 4. 天空的切片
+
+![天空的切片](round2-4.png)
+
+把從晨曦到暮色的天空折進一顆透明水晶，轉瞬即逝的天光彷彿可以握在手裡。
+
+第一版即採用。
+
+~~~text
+Create a luminous, collectible 3D app icon for Skyline, a sky forecasting app from Taiwan. A single impossibly beautiful optical-glass sculpture floats against a full-bleed field of soft cool lilac. Its silhouette is a thick circular lens with one sweeping diagonal wave cut through its middle, suggesting a distant horizon. Inside the crystal, suspended layers of translucent rose quartz, icy cyan, pearly white and vivid electric pink refract through each other like different hours of the sky trapped in glass. A tiny brilliant sphere of light rests precisely on the inner wave. Explore sumptuous rounded bevels, sharp internal reflections, spectral caustics and the subtle shadow beneath the object. The lens occupies most of the square and feels tangible enough to pick up. Art-directed luxury product photography meets experimental optical sculpture. Playful, futuristic, clean and precious. Prioritize a memorable silhouette over excessive detail. Square 1:1 composition, at least 1024 × 1024 pixels, background extending completely to all four edges. No text, interface, frame, rounded-square tile, phone or mockup.
+~~~
+
+## 第二輪 5. 風的形狀
+
+![風的形狀](round2-5.png)
+
+以一筆奔放的白色雲浪劃過晴空，捕捉台灣夏日午後抬頭望天的自由感。
+
+重做一次（以前一版為參考圖）。
+
+~~~text
+The attached earlier version has great energy but the sun looks like a crude dab and the cloud is fussy. Repaint it with a master painter's confidence: fewer, much larger, thick and sculptural strokes, one majestic white cloud wave with a clean, graceful curl, and a richer, glowing warm lemon sun, larger and properly nestled in the open blue of the curl. Unmistakable at 48px.
+
+Original artistic brief:
+Paint an exuberant, sun-drenched app icon for Skyline, a Taiwanese sky forecasting app. Fill the square with an intensely saturated ultramarine-blue summer sky. Across it, a single enormous white cumulus cloud surges upward from the lower left and curls toward the upper right like a breaking ocean wave caught in midair. Paint the cloud with extravagant, physical strokes of thick white oil paint, buttery impasto, palette-knife ridges and hints of cool cerulean shadow. A little acid-yellow sun peeks through the open blue space inside the curl. Let the motion of the brushwork become the wind itself. Inspired by the towering afternoon clouds above Taiwan's Pacific coast. Joyous, spontaneous, tactile, with the energy of a great plein-air painting distilled into one unmistakable gesture. Preserve broad areas of pure blue and a powerful white silhouette. Square 1:1 painting, at least 1024 × 1024 pixels, painted all the way to every edge. No text, signature, border, app tile outline, phone or mockup.
+~~~
+
+## 第二輪 6. 雲浪抱日
+
+![雲浪抱日](round2-6.png)
+
+一道絲綢般的雲浪捲起，將金色夕陽像珍珠一樣抱在懷裡。
+
+第一版即採用。構想與提示詞由 Claude 撰寫，圖由 Codex 產生。
+
+~~~text
+Premium iOS/Android app icon for "Skyline", a Taiwanese app that tells people when the sky will be beautiful: sunrise, sunset, far views, city night views and seas of clouds. Award-winning, App Store "App of the Day" quality, crafted by a senior icon designer. It must feel beautiful, atmospheric, emotional and refined, never like clip art, a generic geometric logo or a presentation shape.
+Rendering: polished modern icon illustration with smooth rich colour gradients, soft depth between layers, elegant natural curves and subtle light on edges. Palette: deep indigo and violet night sky melting into magenta-rose, coral and warm golden orange.
+Composition: one strong focal subject, big and confident, few elements, harmonious proportions, excellent contrast so it still reads at 48px. Full-bleed square artwork to all four edges, 1:1. Keep the focal subject inside the central 66%; only background layers may extend to the edges.
+Avoid: text, letters, frame, border, rounded canvas corners, phone mockup, sun ray sticks, cartoon cloud with sun weather symbol, neon outline, clutter, photo realism, resemblance to any existing brand logo.
+Subject: one sweeping, silky wave of cloud that curls gracefully around a glowing golden sun nestled in its curve, like a pearl. Sculpted soft 3D form with smooth violet-to-coral gradient, single iconic silhouette, dark indigo background.
+~~~
