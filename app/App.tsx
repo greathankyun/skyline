@@ -30,7 +30,6 @@ function TopBar({ nav, menu, setMenu, compact, roomy }: { nav: Nav; menu: Menu; 
   const [focused, setFocused] = useState(false);
   const places = [...(app.mySpot ? [app.mySpot] : []), ...app.spots];
   const cur = app.placeSpot;
-  const next = cur?.forecasts.find((f) => f.date === app.date && !isPast(f, app.now)) ?? cur?.forecasts.find((f) => f.date === app.date);
   const results = q.trim() ? app.spots.filter((x) => (x.name + x.region + x.type).includes(q.trim())) : [];
   const toggle = (m: Menu) => setMenu(menu === m ? null : m);
 
@@ -59,14 +58,6 @@ function TopBar({ nav, menu, setMenu, compact, roomy }: { nav: Nav; menu: Menu; 
       )}
     </View>
   );
-  const sky = next ? (
-    <View style={st.skyChip} accessibilityLabel="下一個時段">
-      <Icon name={next.event === 'sunrise' ? 'sunny' : 'partly-sunny'} size={20} color={next.event === 'sunrise' ? T.sunrise : T.sunset} />
-      {next.temp != null && <Text style={[st.pillTxt, { fontSize: 16 }]}>{next.temp}°C</Text>}
-      <Text style={st.pillTxt}>{evName(next.event)} {next.time}</Text>
-      {roomy && <Text style={st.skySub}>雲量 高{next.clouds.high}% 中{next.clouds.mid}% 低{next.clouds.low}%</Text>}
-    </View>
-  ) : null;
   const dateBtn = (
     <View style={{ zIndex: menu === 'date' ? 30 : 1 }}>
       <Pressable onPress={() => toggle('date')} style={[st.pill, st.pillOutline]} accessibilityRole="button" accessibilityLabel="選擇日期" accessibilityState={{ expanded: menu === 'date' }}>
@@ -143,7 +134,7 @@ function TopBar({ nav, menu, setMenu, compact, roomy }: { nav: Nav; menu: Menu; 
   }
   return (
     <View style={st.top}>
-      {placeBtn}{sky}{dateBtn}
+      {placeBtn}{dateBtn}
       <View style={{ flex: 1 }} />
       {search}{bell}{avatar}
     </View>
@@ -219,7 +210,7 @@ function Shell() {
       <View style={{ flex: 1 }}>
         <ScrollView ref={scroller} contentContainerStyle={{ paddingBottom: sidebar ? 40 : 96 + insets.bottom }}
           refreshControl={<RefreshControl refreshing={app.my.busy} tintColor={T.muted} onRefresh={app.refresh} />}>
-          <HeroBackdrop image={heroImage} colors={heroColors} height={route.tab === 'home' && !route.detail ? (sidebar ? 470 : 380) : 300} />
+          {(route.tab !== 'home' || route.detail) && <HeroBackdrop image={heroImage} colors={heroColors} height={300} />}
           <View style={[st.wrap, { maxWidth: sidebar ? T.contentMax : 680, paddingHorizontal: pad, paddingTop: sidebar ? 18 : 14 }]}>
             {menu && <Pressable style={[StyleSheet.absoluteFill, { zIndex: 15 }]} onPress={() => setMenu(null)} accessibilityLabel="關閉選單" />}
             <View style={{ zIndex: 20, marginBottom: sidebar ? 22 : 16 }}>
@@ -276,8 +267,6 @@ const st = StyleSheet.create({
   pill: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, height: 40, borderRadius: 999, maxWidth: 260 },
   pillOutline: { borderWidth: 1, borderColor: 'rgba(170,190,235,0.3)', backgroundColor: 'rgba(12,20,39,0.55)' },
   pillTxt: { color: T.fg, fontSize: 14.5, fontWeight: '600' },
-  skyChip: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, height: 40 },
-  skySub: { color: T.muted, fontSize: 12.5 },
   drop: { position: 'absolute', top: 46, left: 0, backgroundColor: '#121B30', borderRadius: 16, borderWidth: 1, borderColor: 'rgba(170,190,235,0.24)', paddingVertical: 6, shadowColor: '#000', shadowOpacity: 0.4, shadowRadius: 20, shadowOffset: { width: 0, height: 10 } },
   dropItem: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 10 },
   dropOn: { backgroundColor: 'rgba(170,190,235,0.08)' },
